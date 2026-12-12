@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lauchlin Wood — Cat on Mat</title>
+
+<style>
+
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --frame: #444444;
+  --cream: #EAE8DF;
+  --red: #B94338;
+  --blue: #344FC2;
+  --yellow: #E6C44F;
+  --black: #171717;
+  --muted: #66645E;
+  --panel: #D7D8D0;
+}
+
+/* PAGE */
+
+html {
+  background: var(--frame);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* FIXED FRAME */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  border: 16px solid var(--frame);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* NAVIGATION */
+
+nav {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 100;
+  background: rgba(234,232,223,.96);
+  border-bottom: 2px solid var(--black);
+}
+
+.nav-inner {
+  width: 92%;
+  margin: auto;
+  height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.06em;
+}
+
+.links {
+  display: flex;
+  gap: 30px;
+}
+
+.links a {
+  color: var(--black);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+.links a:hover {
+  color: var(--red);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--cream);
+  border-bottom: 2px solid var(--black);
+}
+
+/* ABSTRACT BACKGROUND */
+
+.artwork {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.shape {
+  position: absolute;
+  mix-blend-mode: multiply;
+}
+
+.block {
+  background: var(--yellow);
+}
+
+.circle {
+  border-radius: 50%;
+  border: 3px solid rgba(0,0,0,.35);
+}
+
+.blue {
+  background: var(--blue);
+}
+
+.yellow {
+  background: var(--yellow);
+}
+
+.red {
+  background: var(--red);
+}
+
+.white {
+  background: #F5F2E9;
+}
+
+.line {
+  background: rgba(0,0,0,.4);
+}
+
+/* WOOD ABSTRACT SHAPES */
+
+.s1 {
+  width: 220px;
+  height: 220px;
+  top: 12%;
+  right: 15%;
+}
+
+.s2 {
+  width: 260px;
+  height: 260px;
+  bottom: 8%;
+  left: 8%;
+}
+
+.s3 {
+  width: 55%;
+  height: 85px;
+  top: 27%;
+  left: 30%;
+}
+
+.s4 {
+  width: 3px;
+  height: 110%;
+  left: 27%;
+  top: -5%;
+}
+
+.s5 {
+  width: 150px;
+  height: 150px;
+  top: 18%;
+  left: 8%;
+}
+
+.s6 {
+  width: 130px;
+  height: 130px;
+  bottom: 12%;
+  right: 12%;
+}
+
+.s7 {
+  width: 85%;
+  height: 3px;
+  top: 76%;
+  left: 5%;
+}
+
+.s8 {
+  width: 90px;
+  height: 90px;
+  top: 48%;
+  right: 35%;
+}
+
+.s9 {
+  width: 200px;
+  height: 200px;
+  top: 65%;
+  right: 35%;
+}
+
+.s10 {
+  width: 2px;
+  height: 90%;
+  right: 20%;
+  top: 5%;
+}
+
+.s11 {
+  width: 110px;
+  height: 110px;
+  top: 45%;
+  left: 15%;
+}
+
+.s12 {
+  width: 60%;
+  height: 2px;
+  top: 19%;
+  left: 20%;
+}
+
+/* HERO CONTENT */
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  width: 92%;
+  max-width: 1400px;
+  margin: auto;
+  padding: 150px 0 100px;
+}
+
+.hero-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  min-width: 0;
+
+  background: rgba(234, 232, 223, 0.94);
+  padding: 40px;
+
+  border: 2px solid var(--black);
+  box-shadow: 7px 7px 0 rgba(23, 23, 23, 0.18);
+}
+
+h1 {
+  font-size: clamp(3.5rem, 8vw, 8rem);
+  line-height: .9;
+  letter-spacing: -.085em;
+  font-weight: 800;
+}
+
+.bio {
+  max-width: none;
+  margin-top: 38px;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+/* LAUCHLIN IMAGE */
+
+.wood-image {
+  width: 520px;
+  max-width: 30%;
+  height: auto;
+  object-fit: cover;
+  position: relative;
+  z-index: 5;
+  background: #C4C2B9;
+  padding: 6px;
+  border: 1px solid rgba(0,0,0,.12);
+  filter: grayscale(100%) contrast(1.05);
+}
+
+/* SECTIONS */
+
+.content-section {
+  padding: 100px 7%;
+  border-bottom: 2px solid var(--black);
+}
+
+.section-title {
+  font-size: clamp(2.8rem, 6vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -.075em;
+  line-height: .95;
+  margin-bottom: 55px;
+}
+
+/* MUSIC SECTION */
+
+.music-section {
+  background: var(--panel);
+}
+
+/* BANDCAMP */
+
+.bandcamp-container {
+  width: 100%;
+  max-width: 716px;
+  margin: 0 auto 65px;
+  background: #C4C2B9;
+  padding: 8px;
+  border: 1px solid rgba(0,0,0,.12);
+}
+
+.bandcamp-container iframe {
+  width: 100%;
+  display: block;
+  border: none;
+}
+
+/* MP3 PLAYERS */
+
+.audio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.audio-item {
+  background: #C4C2B9;
+  padding: 25px;
+  border: 1px solid rgba(0,0,0,.12);
+}
+
+.audio-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.audio-item audio {
+  width: 100%;
+  display: block;
+}
+
+.audio-description {
+  margin-top: 15px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+
+  .hero-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 45px;
+  }
+
+  .wood-image {
+    width: 320px;
+    max-width: 80%;
+  }
+
+  .content-section {
+    padding: 80px 7%;
+  }
+
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+  body::before {
+    border-width: 9px;
+  }
+
+  nav {
+    top: 9px;
+    left: 9px;
+    right: 9px;
+  }
+
+  .nav-inner {
+    height: 65px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .links {
+    gap: 10px;
+  }
+
+  .links a {
+    font-size: 9px;
+    letter-spacing: .02em;
+  }
+
+  .hero-content {
+    padding: 140px 0 70px;
+  }
+
+  h1 {
+    font-size: 13vw;
+  }
+
+  .bio {
+    font-size: 15px;
+  }
+
+  .wood-image {
+    max-width: 100%;
+    width: 280px;
+  }
+
+  .content-section {
+    padding: 65px 7%;
+  }
+
+  .section-title {
+    margin-bottom: 35px;
+  }
+
+  .bandcamp-container {
+    margin-bottom: 40px;
+  }
+
+  .bandcamp-container iframe {
+    height: 472px;
+  }
+
+  .audio-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <div class="nav-inner">
+
+    <div class="logo">
+      Cat on Mat
+    </div>
+
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="collective.html">Collective</a>
+      <a href="wood.html">Wood</a>
+      <a href="fladager.html">Fladager</a>
+    </div>
+
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+
+<header class="hero">
+
+  <div class="artwork">
+
+    <div class="shape block s1"></div>
+    <div class="shape circle blue s2"></div>
+    <div class="shape yellow s3"></div>
+    <div class="shape line s4"></div>
+    <div class="shape circle red s5"></div>
+    <div class="shape block s6"></div>
+    <div class="shape line s7"></div>
+    <div class="shape white circle s8"></div>
+    <div class="shape circle blue s9"></div>
+    <div class="shape line s10"></div>
+    <div class="shape circle yellow s11"></div>
+    <div class="shape line s12"></div>
+
+  </div>
+
+  <div class="hero-content">
+
+    <div class="hero-row">
+
+      <div class="hero-text">
+
+        <h1>Lauchlin Wood</h1>
+
+        <div class="bio">
+          Saxophonist, Single Reed Instrumentalist, Improviser, Composer.
+        </div>
+
+      </div>
+
+      <img
+        src="images/lauchlin.jpg"
+        alt="Lauchlin Wood"
+        class="wood-image"
+      >
+
+    </div>
+
+  </div>
+
+</header>
+
+<!-- MUSIC -->
+
+<section class="content-section music-section">
+
+  <h2 class="section-title">
+    Music
+  </h2>
+
+  <!-- BANDCAMP ALBUM -->
+
+  <div class="bandcamp-container">
+
+    <iframe
+      style="border: 0; width: 700px; height: 120px;"
+      src="https://bandcamp.com/EmbeddedPlayer/album=4158254255/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/"
+      seamless>
+      <a href="https://millerwoodhunt.bandcamp.com/album/live-at-annette-studios">Live at Annette Studios by Miller/Wood/Hunt</a>
+    </iframe>
+
+  </div>
+
+  <!-- MP3 PLAYERS -->
+
+  <div class="audio-grid">
+
+    <div class="audio-item">
+
+      <div class="audio-label">
+        Piece for Saxophone and Piano Strings
+      </div>
+
+      <audio controls preload="metadata">
+        <source src="audio/track1.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+
+      <div class="audio-description">
+        Lauchlin Wood: Saxophone, Piano
+      </div>
+
+    </div>
+
+    <div class="audio-item">
+
+      <div class="audio-label">
+        Piece for Neckless Saxophone
+      </div>
+
+      <audio controls preload="metadata">
+        <source src="audio/track2.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+
+      <div class="audio-description">
+      Lauchlin Wood: Saxophone
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- RANDOM ABSTRACT COMPOSITION -->
+
+<script>
+
+function rand(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+function jitterElements() {
+
+  const shapes = document.querySelectorAll(".artwork .shape");
+
+  shapes.forEach(el => {
+
+    const x = rand(-15, 15);
+    const y = rand(-15, 15);
+    const rot = rand(-35, 35);
+    const scale = rand(0.65, 1.35);
+
+    el.style.transform =
+      `translate(${x}%, ${y}%) rotate(${rot}deg) scale(${scale})`;
+
+  });
+
+}
+
+// Randomize immediately, without waiting for window.load
+jitterElements();
+
+</script>
+
+</body>
+</html>
+
